@@ -161,6 +161,7 @@ function spendDocumentWords(cost) {
 function render() {
   const playerWordCount = state.playerWords.length;
   const autoWordCount = state.autoWords.length;
+  const spendableWordCount = playerWordCount + autoWordCount;
   const effectivePlayerWordCount = playerWordCount * (1 + state.editingBoosts * state.typedWordBonus);
   const oneMinuteAgo = performance.now() - 60000;
   state.playerCompletionTimes = state.playerCompletionTimes.filter((time) => time >= oneMinuteAgo);
@@ -174,9 +175,8 @@ function render() {
   autoTyperCostEl.textContent = state.autoTyperCost;
   boostCostEl.textContent = state.boostCost;
 
-  const totalDocumentWords = effectivePlayerWordCount + autoWordCount;
-  buyAutoTyperButton.disabled = state.bankedWords < state.autoTyperCost || totalDocumentWords < state.autoTyperCost;
-  buyEditorBoostButton.disabled = state.bankedWords < state.boostCost || totalDocumentWords < state.boostCost;
+  buyAutoTyperButton.disabled = state.bankedWords < state.autoTyperCost || spendableWordCount < state.autoTyperCost;
+  buyEditorBoostButton.disabled = state.bankedWords < state.boostCost || spendableWordCount < state.boostCost;
 
   renderAutoDraft();
   renderMemos();

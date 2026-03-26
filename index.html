@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word Clicker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="word-app">
+    <header class="title-bar">
+      <div class="title-bar__left">
+        <span class="word-mark">W</span>
+        <span class="title-text">Document1 - Word Clicker</span>
+      </div>
+      <div class="window-controls" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+
+    <nav class="ribbon" aria-label="Toolbar">
+      <div class="ribbon__group">
+        <span class="ribbon__tab ribbon__tab--active">Home</span>
+        <span class="ribbon__tab">Insert</span>
+        <span class="ribbon__tab">Layout</span>
+        <span class="ribbon__tab">Review</span>
+      </div>
+      <div class="ribbon__tools">
+        <div class="tool-chip">Calibri</div>
+        <div class="tool-chip">11</div>
+        <div class="tool-chip">B</div>
+        <div class="tool-chip">I</div>
+        <div class="tool-chip">U</div>
+      </div>
+    </nav>
+
+    <main class="workspace">
+      <section class="document-stage">
+        <div class="ruler" aria-hidden="true">
+          <span>1</span>
+          <span>2</span>
+          <span>3</span>
+          <span>4</span>
+          <span>5</span>
+          <span>6</span>
+          <span>7</span>
+          <span>8</span>
+        </div>
+
+        <article class="page">
+          <div class="page__header">
+            <div>
+              <p class="doc-label">Word Count Currency</p>
+              <h1>Type to Earn</h1>
+            </div>
+            <div class="score-card">
+              <span class="score-card__label">Banked words</span>
+              <strong id="wordBank">0</strong>
+            </div>
+          </div>
+
+          <div class="editor-wrap">
+            <textarea
+              id="editor"
+              class="editor"
+              spellcheck="false"
+              placeholder="Start typing. Words count when they have at least 3 letters and end with a space or punctuation."
+              aria-label="Document editor"
+            ></textarea>
+            <div class="caret-guide" aria-hidden="true"></div>
+          </div>
+
+          <section class="auto-draft" aria-labelledby="autoDraftHeading">
+            <div class="auto-draft__header">
+              <p class="doc-label">Automated Drafting</p>
+              <h2 id="autoDraftHeading">Auto Typer Output</h2>
+            </div>
+            <div id="autoDraftWords" class="auto-draft__body">No auto-typed words yet.</div>
+          </section>
+
+          <div class="status-strip">
+            <span id="documentWords">Document words: 0</span>
+            <span id="autoDocumentWords">Auto words: 0</span>
+            <span id="autoTypers">Auto typers: 0</span>
+            <span id="playerWpm">Player WPM: 0</span>
+            <span id="wps">Words/sec: 0.0</span>
+          </div>
+        </article>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>How It Works</h2>
+          <p>Every real word you finish earns 1 currency. A word only counts if it has at least 3 letters and you end it with a space or punctuation.</p>
+          <p>Buying upgrades removes completed words from the document, so you spend your writing to grow faster.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Upgrades</h2>
+          <button class="upgrade" id="buyAutoTyper" type="button">
+            <span class="upgrade__title">Auto Typer</span>
+            <span class="upgrade__meta">Cost: <strong id="autoTyperCost">10</strong> words</span>
+            <span class="upgrade__meta">Adds +3.5 words/sec</span>
+          </button>
+          <button class="upgrade" id="buyEditorBoost" type="button">
+            <span class="upgrade__title">Editing Shortcut</span>
+            <span class="upgrade__meta">Cost: <strong id="boostCost">25</strong> words</span>
+            <span class="upgrade__meta">Typing finished words gives +1 extra banked word</span>
+          </button>
+        </section>
+
+        <section class="panel panel--log">
+          <h2>Office Memo</h2>
+          <div id="memoList" class="memo-list">
+            <p class="memo-list__empty">The document is empty. Start writing to build your word budget.</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
